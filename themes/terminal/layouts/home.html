@@ -1,0 +1,7 @@
+{{ define "main" }}
+<h1>{{ site.Params.tagline }}</h1>
+<p class="desc">{{ site.Params.intro }}</p>
+{{ partial "prompt.html" "journalctl --reverse" }}
+{{ partial "log.html" (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
+<span class="cur" aria-hidden="true"></span>
+{{ end }}

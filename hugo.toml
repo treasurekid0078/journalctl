@@ -1,14 +1,24 @@
 baseURL = "https://treasurekid0078.github.io/journalctl/"
 locale = "ko-KR"
 defaultContentLanguage = "ko"
-title = "goodkid's homelab"
-theme = "PaperMod"
+# 블로그 이름
+title = "journalctl"
+
+# 디자인: "terminal" 또는 예전 디자인 "PaperMod"
+theme = "terminal"
 timeZone = "Asia/Seoul"
 buildFuture = true
 hasCJKLanguage = true
 
 [params]
+  # 첫 화면 큰 글씨와 그 아래 한 줄
+  tagline = "돌 깎는 엔지니어"
+  intro = "네트워크와 클라우드를 배우며 남기는 기록"
+  # 프롬프트에 보이는 이름 (goodkid@journalctl:~$)
+  user = "goodkid"
   mainSections = ["pebbles", "cobbles", "boulders"]
+
+  # 여기부터는 예전 디자인(PaperMod)에서만 쓰는 설정
   ShowReadingTime = true
   ShowCodeCopyButtons = true
   ShowToc = true
@@ -16,7 +26,7 @@ hasCJKLanguage = true
   ShowBreadCrumbs = true
   defaultTheme = "dark"
   [params.homeInfoParams]
-    Title = "goodkid's homelab"
+    Title = "journalctl"
     Content = "돌 깎는 엔지니어"
 
 [markup.goldmark.renderer]
