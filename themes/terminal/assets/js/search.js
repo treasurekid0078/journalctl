@@ -86,7 +86,7 @@
       time.dateTime = p.a; a.href = p.u;
       box.append(marked(a, p.t, words));
       if (note) box.append(marked(make('p'), note, words));
-      li.append(time, make('span', 'unit ' + p.s, p.s), box);
+      li.append(time, make('span', 'unit ' + p.s, p.s.replace(/s$/, '')), box);
       ol.append(li);
     });
     out.replaceChildren(ol);

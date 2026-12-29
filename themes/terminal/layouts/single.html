@@ -3,7 +3,7 @@
 {{ if .Section }}{{ partial "prompt.html" (printf "cat %s/%s.md" .Section (.Slug | default .File.ContentBaseName)) }}{{ end }}
 <h1>{{ .Title }}</h1>
 {{ with .Description }}<p class="desc">{{ . }}</p>{{ end }}
-{{ if .Section }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> <a class="{{ .Section }}" href="{{ .CurrentSection.RelPermalink }}">{{ .Section }}</a> <span>{{ .ReadingTime }}분</span></p>{{ end }}
+{{ if .Section }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> <a class="unit {{ .Section }}" href="{{ .CurrentSection.RelPermalink }}">{{ strings.TrimSuffix "s" .Section }}</a> <span>{{ .ReadingTime }}분</span></p>{{ end }}
 {{ if gt (len (findRE `<h2` .Content)) 2 }}<details class="toc"><summary>목차</summary>{{ .TableOfContents }}</details>{{ end }}
 <div class="body">{{ .Content }}</div>
 {{ with .GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .Title }}</a> {{ end }}</p>{{ end }}

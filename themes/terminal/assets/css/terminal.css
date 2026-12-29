@@ -1,6 +1,6 @@
 /* 색은 여기 여섯 줄만 바꾸면 전체에 적용됩니다 */
 :root {
-  --bg: #151a24; --panel: #1d2431; --line: #2f3849;
+  --bg: #151a24; --panel: #1d2431; --line: #2f3849; --faint: #252d3b;
   --text: #d5dae4; --bright: #fff; --dim: #97a1b5;
   --pebbles: #e3c27a; --cobbles: #86bfe6; --boulders: #f0a58f;
   --mono: "Nanum Gothic Coding", Consolas, monospace;
@@ -12,7 +12,7 @@ body { margin: 0 auto; padding: 36px 32px 96px; max-width: 920px; background: va
   font: 17px/1.8 var(--sans); word-break: keep-all; overflow-wrap: anywhere; }
 a { color: inherit; text-underline-offset: 4px; }
 :focus-visible { outline: 2px solid var(--pebbles); outline-offset: 3px; }
-.nav { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; margin-bottom: 44px; font: 17px/1.5 var(--mono); }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; margin-bottom: 40px; padding-bottom: 18px; border-bottom: 1px solid var(--faint); font: 17px/1.5 var(--mono); }
 .nav a { text-decoration: none; color: var(--dim); }
 .nav a:hover, .nav [aria-current] { text-decoration: underline; }
 .nav .name { color: var(--bright); font-size: 20px; font-weight: 700; margin-right: auto; }
@@ -27,8 +27,11 @@ h1 ~ .cmd { margin-top: 44px; }
 .who { color: var(--cobbles); } .run { color: var(--pebbles); }
 .log { list-style: none; margin: 0; padding: 0; }
 .desc + .log, .desc + .none { margin-top: 32px; }
-.log li { display: grid; grid-template-columns: 104px 92px 1fr; gap: 0 14px; padding: 11px 0; font: 17px/1.5 var(--mono); }
+.log li { display: grid; grid-template-columns: 12ch 9ch 1fr; gap: 0 1ch; align-items: baseline; padding: 11px 0; font: 17px/1.5 var(--mono); }
 .log time { color: var(--dim); }
+/* 로그처럼 [날짜] [종류] 로 보이게 하는 대괄호 */
+.log time::before, .meta time::before, .unit::before { content: "["; color: var(--dim); }
+.log time::after, .meta time::after, .unit::after { content: "]"; color: var(--dim); }
 .log a { font-size: 18px; color: var(--bright); text-decoration: none; }
 .log a:hover { text-decoration: underline; }
 .log p { margin: 2px 0 0; font: 15px/1.6 var(--sans); color: var(--dim); }
@@ -47,7 +50,8 @@ mark { background: none; color: var(--pebbles); font-weight: 700; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cur { animation: none; } }
 article { max-width: 740px; }
-.meta { display: flex; gap: 14px; margin: 14px 0 0; font: 16px/1.6 var(--mono); color: var(--dim); }
+.meta { display: flex; gap: 1ch; margin: 14px 0 0; font: 16px/1.6 var(--mono); color: var(--dim); }
+.meta a { text-decoration: none; } .meta a:hover { text-decoration: underline; }
 .toc { margin-top: 28px; padding: 10px 18px; background: var(--panel); border-radius: 6px; }
 .toc summary { cursor: pointer; } .toc ul { margin: 6px 0; padding-left: 20px; } .toc a { text-decoration: none; }
 .body { margin-top: 36px; }

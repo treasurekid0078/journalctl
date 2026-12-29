@@ -1,3 +1,3 @@
 {{ if . }}<ol class="log">
-{{ range . }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time><span class="unit {{ .Section }}">{{ .Section }}</span><div><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div></li>
+{{ range . }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time><span class="unit {{ .Section }}">{{ strings.TrimSuffix "s" .Section }}</span><div><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div></li>
 {{ end }}</ol>{{ else }}<p class="none">-- No entries --</p>{{ end }}
