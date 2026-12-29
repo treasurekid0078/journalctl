@@ -33,7 +33,17 @@ h1 ~ .cmd { margin-top: 44px; }
 .log a:hover { text-decoration: underline; }
 .log p { margin: 2px 0 0; font: 15px/1.6 var(--sans); color: var(--dim); }
 .none { font-family: var(--mono); color: var(--dim); }
-.cur { display: inline-block; width: 10px; height: 20px; margin-top: 18px; background: var(--pebbles); animation: blink 1.1s steps(1) infinite; }
+.search { display: flex; align-items: center; gap: 9px; font-size: 17px; }
+.search label { flex: none; }
+.field { flex: 1; min-width: 0; display: flex; align-items: center; }
+.search input { flex: 1; min-width: 0; padding: 8px 0; border: 0; outline: 0; background: none; color: var(--pebbles); caret-color: var(--pebbles); font: inherit; }
+.search input::placeholder { color: var(--dim); opacity: 1; }
+.search:focus-within { box-shadow: 0 1px 0 var(--pebbles); }
+.search:focus-within .cur, .search:not(:has(input:placeholder-shown)) .cur { display: none; }
+.status { margin: 0 0 10px; font: 16px/1.6 var(--mono); color: var(--dim); }
+.status:empty { display: none; }
+mark { background: none; color: var(--pebbles); font-weight: 700; }
+.cur { display: inline-block; flex: none; width: 10px; height: 20px; margin-right: 8px; background: var(--pebbles); animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cur { animation: none; } }
 article { max-width: 740px; }
@@ -64,5 +74,6 @@ pre code { color: var(--text); font-size: 1em; white-space: pre; overflow-wrap: 
 .near a { text-decoration: none; } .near a:hover { text-decoration: underline; } .near small { display: block; color: var(--dim); } .next { text-align: right; }
 @media (max-width: 640px) {
   body { padding: 24px 20px 72px; font-size: 16px; } h1 { font-size: 27px; }
+  .search { flex-wrap: wrap; gap: 0; } .field { flex-basis: 100%; }
   .log li { grid-template-columns: auto 1fr; } .log div { grid-column: 1 / -1; }
 }

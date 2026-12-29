@@ -1,12 +1,10 @@
 {{ define "main" }}
-{{ if eq .Kind "taxonomy" }}
 <h1>{{ .Title }}</h1>
+{{ if eq .Kind "taxonomy" }}
 <p class="tags">{{ range .Pages }}<a href="{{ .RelPermalink }}">#{{ .Title }}</a> {{ end }}</p>
 {{ else }}
-{{ partial "prompt.html" (cond (eq .Kind "term") (printf "journalctl --grep %s" .Title) (printf "journalctl -u %s" .Section)) }}
-<h1>{{ .Title }}</h1>
 {{ with .Description }}<p class="desc">{{ . }}</p>{{ end }}
-{{ partial "log.html" .RegularPages.ByDate.Reverse }}
-<span class="cur" aria-hidden="true"></span>
+{{ partial "search.html" (dict "value" (cond (eq .Kind "term") (printf "--grep %s" .Title) (printf "-u %s " .Section))) }}
+<div id="out">{{ partial "log.html" .RegularPages.ByDate.Reverse }}</div>
 {{ end }}
 {{ end }}

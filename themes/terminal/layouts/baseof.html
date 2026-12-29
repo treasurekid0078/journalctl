@@ -21,6 +21,7 @@
 <nav>{{ $here := .RelPermalink }}{{ range site.Menus.main }}<a class="{{ .Name | lower }}" href="{{ strings.TrimPrefix "/" .URL | relURL }}"{{ if hasPrefix $here (strings.TrimPrefix "/" .URL | relURL) }} aria-current="page"{{ end }}>{{ .Name | lower }}</a>{{ end }}</nav>
 </header>
 <main>{{ block "main" . }}{{ end }}</main>
+{{ with resources.Get "js/search.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
 {{ with resources.Get "js/copy.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
 </body>
 </html>

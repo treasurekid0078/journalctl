@@ -1,0 +1,7 @@
+{{- /* 검색 프롬프트. 글 목록을 JSON 파일 하나로 만들어 두고 브라우저 안에서 찾는다 */ -}}
+{{- $index := partialCached "search-index.html" . -}}
+<form class="cmd search" role="search" data-index="{{ $index }}">
+<label for="q"><span class="who">{{ site.Params.user | default "guest" }}@{{ site.Title }}</span>:~$</label>
+<span class="field"><span class="cur" aria-hidden="true"></span><input id="q" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="글 검색" placeholder="키워드를 입력하세요 (예: VLAN)" value="{{ .value }}"></span>
+</form>
+<p class="status" role="status"></p>

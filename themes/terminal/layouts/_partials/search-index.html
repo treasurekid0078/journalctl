@@ -1,0 +1,6 @@
+{{- $items := slice -}}
+{{- range (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse -}}
+{{- $items = $items | append (dict "t" .Title "d" .Description "s" .Section "g" (.Params.tags | default slice) "a" (.Date.Format "2006-01-02") "u" .RelPermalink "b" (.Plain | htmlUnescape | replaceRE `\s+` " ")) -}}
+{{- end -}}
+{{- $r := $items | jsonify | resources.FromString "search.json" | fingerprint -}}
+{{- return $r.RelPermalink -}}
