@@ -1,0 +1,10 @@
+{{- /* 옵시디언에서 올라온 그림은 static/images/posts/ 에 있다. 파일 이름만 보고 주소를 맞춘다 */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := .Destination -}}
+{{- if and (not $u.IsAbs) (strings.HasPrefix $u.Path "/") -}}
+  {{- $src = strings.TrimPrefix "/" $src | relURL -}}
+{{- else if not $u.IsAbs -}}
+  {{- $src = printf "images/posts/%s" (path.Base $u.Path) | relURL -}}
+{{- end -}}
+<img loading="lazy" src="{{ $src | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- /**/ -}}

@@ -1,0 +1,14 @@
+{{- /* 다른 글로 건 링크(글 이름.md)를 그 글의 주소로 바꾼다. 올리지 않은 글이면 글자만 남긴다 */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- if and (not $u.IsAbs) (strings.HasSuffix $u.Path ".md") -}}
+  {{- $href = "" -}}
+  {{- $name := path.Base $u.Path -}}
+  {{- range $p := site.RegularPages -}}
+    {{- with $p.File -}}{{- if eq .LogicalName $name -}}{{- $href = $p.RelPermalink -}}{{- end -}}{{- end -}}
+  {{- end -}}
+{{- else if and (not $u.IsAbs) (hasPrefix $href "/") (not (hasPrefix $href "//")) -}}
+  {{- /* /cobbles/글주소/ 처럼 쓴 링크 앞에 블로그 경로를 붙인다 */ -}}
+  {{- $href = strings.TrimPrefix "/" $href | relURL -}}
+{{- end -}}
+{{- if $href -}}<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>{{- else -}}{{ .Text }}{{- end -}}

@@ -1,0 +1,37 @@
+baseURL = "https://treasurekid0078.github.io/journalctl/"
+locale = "ko-KR"
+defaultContentLanguage = "ko"
+title = "goodkid's homelab"
+theme = "PaperMod"
+timeZone = "Asia/Seoul"
+buildFuture = true
+hasCJKLanguage = true
+
+[params]
+  mainSections = ["pebbles", "cobbles", "boulders"]
+  ShowReadingTime = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  defaultTheme = "dark"
+  [params.homeInfoParams]
+    Title = "goodkid's homelab"
+    Content = "돌 깎는 엔지니어"
+
+[markup.goldmark.renderer]
+  hardWraps = true
+
+[menu]
+  [[menu.main]]
+    name = "Pebbles"
+    url = "pebbles/"
+    weight = 1
+  [[menu.main]]
+    name = "Cobbles"
+    url = "cobbles/"
+    weight = 2
+  [[menu.main]]
+    name = "Boulders"
+    url = "boulders/"
+    weight = 3
