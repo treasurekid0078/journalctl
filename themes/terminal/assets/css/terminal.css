@@ -74,6 +74,6 @@ pre code { color: var(--text); font-size: 1em; white-space: pre; overflow-wrap: 
 .near a { text-decoration: none; } .near a:hover { text-decoration: underline; } .near small { display: block; color: var(--dim); } .next { text-align: right; }
 @media (max-width: 640px) {
   body { padding: 24px 20px 72px; font-size: 16px; } h1 { font-size: 27px; }
-  .search { flex-wrap: wrap; gap: 0; } .field { flex-basis: 100%; }
+  .search { gap: 8px; font-size: 16px; }
   .log li { grid-template-columns: auto 1fr; } .log div { grid-column: 1 / -1; }
 }

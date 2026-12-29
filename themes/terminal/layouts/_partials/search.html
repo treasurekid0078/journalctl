@@ -2,6 +2,6 @@
 {{- $index := partialCached "search-index.html" . -}}
 <form class="cmd search" role="search" data-index="{{ $index }}">
 <label for="q"><span class="who">{{ site.Params.user | default "guest" }}@{{ site.Title }}</span>:~$</label>
-<span class="field"><span class="cur" aria-hidden="true"></span><input id="q" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="글 검색" placeholder="키워드를 입력하세요 (예: VLAN)" value="{{ .value }}"></span>
+<span class="field"><span class="cur" aria-hidden="true"></span><input id="q" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="글 검색" placeholder=" " value="{{ .value }}"></span>
 </form>
 <p class="status" role="status"></p>
