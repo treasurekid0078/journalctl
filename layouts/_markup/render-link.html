@@ -10,5 +10,12 @@
 {{- else if and (not $u.IsAbs) (hasPrefix $href "/") (not (hasPrefix $href "//")) -}}
   {{- /* /cobbles/글주소/ 처럼 쓴 링크 앞에 블로그 경로를 붙인다 */ -}}
   {{- $href = strings.TrimPrefix "/" $href | relURL -}}
+  {{- /* 아직 올리지 않았거나 내린 글로 가는 링크는 글자만 남긴다 */ -}}
+  {{- if findRE `^/(pebbles|cobbles|boulders)/[^/]+/?$` $u.Path -}}
+    {{- $want := strings.TrimPrefix "/" $u.Path | strings.TrimSuffix "/" | printf "%s/" | relURL -}}
+    {{- $found := false -}}
+    {{- range $p := site.RegularPages -}}{{- if eq $p.RelPermalink $want -}}{{- $found = true -}}{{- end -}}{{- end -}}
+    {{- if not $found -}}{{- $href = "" -}}{{- end -}}
+  {{- end -}}
 {{- end -}}
 {{- if $href -}}<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>{{- else -}}{{ .Text }}{{- end -}}
