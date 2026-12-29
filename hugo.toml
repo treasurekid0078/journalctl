@@ -18,6 +18,7 @@ hasCJKLanguage = true
   description = "네트워크와 클라우드를 배우며 남기는 기록"
   # 프롬프트에 보이는 이름 (goodkid@journalctl:~$)
   user = "goodkid"
+  system = "goodkid-lab"  # 첫 화면 상태 줄에 나오는 이름. ""로 비우면 상태 줄이 사라짐
   mainSections = ["pebbles", "cobbles", "boulders"]
 
   # 여기부터는 예전 디자인(PaperMod)에서만 쓰는 설정

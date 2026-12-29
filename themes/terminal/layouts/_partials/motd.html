@@ -1,0 +1,5 @@
+{{- /* 첫 화면 맨 위 상태 줄. System 이름은 hugo.toml의 system, 비우면 줄 전체가 사라진다 */ -}}
+{{- with site.Params.system -}}
+{{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections -}}
+<p class="motd"><span>System: {{ . }}</span> <span>Entries: {{ range $i, $s := site.Params.mainSections }}{{ if $i }}, {{ end }}{{ len (where $posts "Section" $s) }} {{ $s }}{{ end }}</span>{{ with $posts }} <span>Last entry: {{ (index .ByDate.Reverse 0).Date.Format "2006-01-02" }}</span>{{ end }}</p>
+{{- end }}
