@@ -11,9 +11,11 @@ buildFuture = true
 hasCJKLanguage = true
 
 [params]
-  # 첫 화면 큰 글씨와 그 아래 한 줄
-  tagline = "돌 깎는 엔지니어"
-  intro = "네트워크와 클라우드를 배우며 남기는 기록"
+  # 첫 화면 큰 글씨와 그 아래 한 줄. 비워 두면 화면에 나오지 않습니다
+  tagline = ""
+  intro = ""
+  # 검색 결과와 링크 미리보기에만 보이는 설명
+  description = "네트워크와 클라우드를 배우며 남기는 기록"
   # 프롬프트에 보이는 이름 (goodkid@journalctl:~$)
   user = "goodkid"
   mainSections = ["pebbles", "cobbles", "boulders"]

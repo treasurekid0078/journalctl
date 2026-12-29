@@ -1,6 +1,6 @@
 {{ define "main" }}
-<h1>{{ site.Params.tagline }}</h1>
-<p class="desc">{{ site.Params.intro }}</p>
+{{ with site.Params.tagline }}<h1>{{ . }}</h1>{{ else }}<h1 class="unseen">{{ site.Title }}</h1>{{ end }}
+{{ with site.Params.intro }}<p class="desc">{{ . }}</p>{{ end }}
 {{ partial "search.html" (dict "value" "") }}
 <div id="out">{{ partial "log.html" (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}</div>
 {{ end }}
